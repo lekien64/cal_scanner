@@ -80,17 +80,17 @@ def main() -> None:
     missing = []
     for label in taxonomy["classes"]:
         source_name = next((name for name, canonical in SOURCE_CLASS_MAP.items() if canonical == label["id"]), None)
-        train_count = counts["train"].get(source_name, 0) if source_name else 0
-        valid_count = counts["valid"].get(source_name, 0) if source_name else 0
-        test_count = counts["test"].get(source_name, 0) if source_name else 0
+        train_count = images["train"].get(source_name, 0) if source_name else 0
+        valid_count = images["valid"].get(source_name, 0) if source_name else 0
+        test_count = images["test"].get(source_name, 0) if source_name else 0
         record = {
             "id": label["id"],
             "name": label["name"],
             "source_status": label["status"],
             "source_label": source_name,
-            "train_boxes": train_count,
-            "valid_boxes": valid_count,
-            "test_boxes": test_count,
+            "train_images": train_count,
+            "valid_images": valid_count,
+            "test_images": test_count,
             "ready_for_training": bool(source_name and train_count >= taxonomy["policy"]["minimum_images_per_class_before_training"]),
         }
         (available if record["ready_for_training"] else missing).append(record)
