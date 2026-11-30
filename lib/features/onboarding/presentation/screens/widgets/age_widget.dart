@@ -2,6 +2,7 @@ import 'package:cal_scanner/core/extensions/num_extension.dart';
 import 'package:cal_scanner/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:cal_scanner/theme/app_colors.dart';
 import 'package:cal_scanner/theme/app_typography.dart';
+import 'package:cal_scanner/theme/glass_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -104,7 +105,7 @@ class _AgeWidgetState extends State<AgeWidget> {
         10.kH,
         Text(
           'Thông tin này giúp cá nhân hóa kế hoạch dinh dưỡng của bạn.',
-          style: AppTypography.bodyMedium,
+          style: AppTypography.bodyMedium.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 16.sp),
         ),
         32.kH,
         _buildPicker(context),
@@ -126,8 +127,9 @@ class _AgeWidgetState extends State<AgeWidget> {
               height: 45.h,
               margin: const EdgeInsets.symmetric(horizontal: 6),
               decoration: BoxDecoration(
-                color: AppColors.kWhite,
-                borderRadius: BorderRadius.circular(14),
+                color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: .72),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: .5)),
 
                 boxShadow: [
                   BoxShadow(
@@ -237,7 +239,7 @@ class _AgeWidgetState extends State<AgeWidget> {
             child: AnimatedDefaultTextStyle(
               duration: const Duration(milliseconds: 180),
               style: TextStyle(
-                fontSize: isSelected ? 17.h : 14,
+                fontSize: isSelected ? 18.h : 15.h,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                 color: isSelected
                     ? Theme.of(context).colorScheme.onSurface
