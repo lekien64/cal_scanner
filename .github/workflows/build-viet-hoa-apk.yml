@@ -28,6 +28,15 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Check Groq API secret
+        env:
+          GROK_API_KEY: ${{ secrets.GROK_API_KEY }}
+        run: |
+          if [ -z "$GROK_API_KEY" ]; then
+            echo "::error::Missing GitHub Actions secret GROK_API_KEY. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -35,7 +44,9 @@ jobs:
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Build release APK
-        run: flutter build apk --release
+        env:
+          GROK_API_KEY: ${{ secrets.GROK_API_KEY }}
+        run: flutter build apk --release --dart-define=GROK_API_KEY="$GROK_API_KEY"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -43,3 +54,4 @@ jobs:
           name: cal-scanner-vietnamese-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+          retention-days: 14
