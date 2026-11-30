@@ -73,8 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(height: 28.h),
               Padding(padding: EdgeInsets.symmetric(horizontal: 20.w), child: Row(children: [
                 Expanded(child: Text('Nhật ký bữa ăn', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700))),
-                Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                  decoration: BoxDecoration(color: theme.colorScheme.primary.withValues(alpha: .10), borderRadius: BorderRadius.circular(30)),
+                GlassSurface(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7), borderRadius: 30, blur: 16,
                   child: Text(state.meals.length.toString() + ' món', style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.primary))),
               ])),
               SizedBox(height: 14.h),
@@ -86,10 +85,10 @@ class _HomeScreenState extends State<HomeScreen> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: Padding(padding: const EdgeInsets.symmetric(horizontal: 22), child: SizedBox(
         width: double.infinity, height: 60,
-        child: FilledButton.icon(onPressed: _captureFood, icon: const Icon(CupertinoIcons.camera_viewfinder, size: 24),
+        child: GlassTap(onTap: _captureFood, child: FilledButton.icon(onPressed: _captureFood, icon: const Icon(CupertinoIcons.camera_viewfinder, size: 24),
           label: const Text('Quét món ăn', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-          style: FilledButton.styleFrom(backgroundColor: const Color(0xFF315C43), foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)), elevation: 8)),
+          style: FilledButton.styleFrom(backgroundColor: const Color(0xFF315C43).withValues(alpha: .88), foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22), side: BorderSide(color: Colors.white.withValues(alpha: .32))), elevation: 8))),
       )),
     );
   }
