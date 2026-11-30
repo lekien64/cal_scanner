@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timeago/timeago.dart' as timeago;
+import 'package:timeago/timeago.dart' as timeago;
 
 import 'core/di/service_locator.dart';
 import 'features/calories/presentation/cubit/food_log_cubit.dart';
@@ -25,6 +26,7 @@ Future<void> _loadEnvironmentFile() async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  timeago.setLocaleMessages('vi', timeago.ViMessages());
   timeago.setLocaleMessages('vi', timeago.ViMessages());
   await _loadEnvironmentFile();
 
