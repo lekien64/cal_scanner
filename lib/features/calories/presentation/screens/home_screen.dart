@@ -31,7 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Calorie Tracker',
+          'Theo dõi calo',
           style: AppTypography.displaySmall.copyWith(fontSize: 19.sp),
         ),
         automaticallyImplyLeading: false,
@@ -73,11 +73,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Meals',
+                            'Bữa ăn',
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                           Text(
-                            '${state.meals.length} items',
+                            '${state.meals.length} món',
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                         ],
