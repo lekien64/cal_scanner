@@ -96,11 +96,29 @@ class _HomeScreenState extends State<HomeScreen> {
 
 class _AppearanceOption extends StatelessWidget {
   const _AppearanceOption({required this.icon, required this.label, required this.selected, required this.onTap});
-  final IconData icon; final String label; final bool selected; final VoidCallback onTap;
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: EdgeInsets.zero, leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
-    title: Text(label), trailing: selected ? Icon(Icons.check_circle_rounded, color: Theme.of(context).colorScheme.primary) : null,
-    onTap: onTap,
-  );
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: GlassTap(
+        onTap: onTap,
+        child: GlassSurface(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+          borderRadius: 18,
+          blur: 20,
+          child: Row(children: [
+            Icon(icon, color: scheme.primary),
+            const SizedBox(width: 14),
+            Expanded(child: Text(label, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: scheme.onSurface))),
+            if (selected) Icon(Icons.check_circle_rounded, color: scheme.primary),
+          ]),
+        ),
+      ),
+    );
+  }
 }
