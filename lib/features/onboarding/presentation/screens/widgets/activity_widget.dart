@@ -26,10 +26,10 @@ class ActivityWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('How active are you?', style: AppTypography.headlineLarge),
+          Text('Mức độ vận động của bạn?', style: AppTypography.headlineLarge),
           10.kH,
           Text(
-            'Your daily activity affects calorie needs.',
+            'Mức độ hoạt động hằng ngày ảnh hưởng đến nhu cầu calo.',
             style: AppTypography.bodyMedium,
           ),
           20.kH,
