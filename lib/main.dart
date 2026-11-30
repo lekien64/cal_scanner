@@ -25,6 +25,13 @@ void main() async {
   runApp(DevicePreview(enabled: false, builder: (context) => MyApp(router: sl<GoRouter>())));
 }
 
+ThemeData _withReadableText(ThemeData theme) => theme.copyWith(
+  textTheme: AppTypography.textTheme.apply(
+    bodyColor: theme.colorScheme.onSurface,
+    displayColor: theme.colorScheme.onSurface,
+  ),
+);
+
 class MyApp extends StatelessWidget {
   final GoRouter router;
   const MyApp({super.key, required this.router});
@@ -37,8 +44,8 @@ class MyApp extends StatelessWidget {
         valueListenable: ThemeController.mode,
         builder: (context, mode, _) => MaterialApp.router(
           routerConfig: router,
-          theme: buildLightTheme().copyWith(textTheme: AppTypography.textTheme),
-          darkTheme: buildDarkTheme().copyWith(textTheme: AppTypography.textTheme),
+          theme: _withReadableText(buildLightTheme()),
+          darkTheme: _withReadableText(buildDarkTheme()),
           themeMode: mode, debugShowCheckedModeBanner: false,
           locale: const Locale('vi'), supportedLocales: const [Locale('vi'), Locale('en')],
           localizationsDelegates: const [GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
