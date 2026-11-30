@@ -103,7 +103,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: AppButton(
-            text: _currentPage == _lastPage ? 'Get Started' : 'Continue',
+            text: _currentPage == _lastPage ? 'Bắt đầu' : 'Tiếp tục',
             onTap: _nextPage,
           ),
         ),
