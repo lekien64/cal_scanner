@@ -43,7 +43,7 @@ Future<void> configureDependencies({
 
   // Calories
   sl.registerLazySingleton<FoodLocalDataSource>(() => FoodLocalDataSource(sl()));
-  sl.registerLazySingleton<FoodRemoteDataSource>(() => FoodRemoteDataSource(sl()));
+  sl.registerLazySingleton<FoodRemoteDataSource>(() => FoodRemoteDataSource());
   sl.registerLazySingleton<FoodRepository>(() => FoodRepositoryImpl(sl(), sl()));
 
   sl.registerLazySingleton<GetDailyFoodLog>(() => GetDailyFoodLog(sl()));

@@ -69,6 +69,7 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
   }
 
   String _localizedError(String message) {
+    if (message.contains('Mô hình AI món Việt')) return message;
     if (message.contains('Missing GROK_API_KEY')) {
       return 'Thiếu khóa API. Vui lòng kiểm tra cấu hình ứng dụng.';
     }

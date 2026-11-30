@@ -77,7 +77,7 @@ Cal AI is a Flutter mobile app that uses artificial intelligence to make calorie
 | Layer            | Technology         |
 | ---------------- | ------------------ |
 | Framework        | Flutter (Dart)     |
-| AI / NLP         | Grok AI            |
+| AI / NLP         | Vietnamese food model (on-device, in progress) |
 | State Management | Cubit              |
 | Local Storage    | Shared Preferences |
 | UI Components    | Material Design 3  |
@@ -103,14 +103,6 @@ git clone https://github.com/junaidjamel/cal_scanner
 
 ```bash
 flutter pub get
-```
-
-**3. Configure environment variables**
-
-Add your API key to the `.env` file in the root directory:
-
-```env
-GROK_API_KEY=your_api_key_here
 ```
 
 **4. Run the app**
@@ -175,3 +167,17 @@ This project is licensed under the [MIT License](LICENSE).
 <div align="center">
 <sub>Built with Flutter &mdash; Cal AI &copy; Junaid Jamel</sub>
 </div>
+
+
+## Vietnamese Food AI (offline)
+
+The `viet-hoa` branch is moving to an on-device Vietnamese food classifier.
+Training code and the Cloudflare R2 model-distribution Worker are in `ml/` and
+`cloudflare/worker/`. No provider API key is required or embedded in the APK.
+
+The first training baseline uses the HoagMin Vietnamese Street Food dataset
+(CC BY 4.0, attribution required). The model is not yet published; until a
+validated model is trained and uploaded, food scanning displays a clear
+"model not yet released" message rather than calling a paid AI API.
+
+See [ml/README.md](ml/README.md) and [Cloudflare Worker setup](cloudflare/worker/README.md).
