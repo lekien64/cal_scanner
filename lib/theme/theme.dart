@@ -1,170 +1,41 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'color_schemes.dart';
 
-Color _colorFromHex(String hex) {
-  final cleaned = hex.replaceFirst('#', '');
-  return Color(int.parse('ff$cleaned', radix: 16));
-}
-
 class AppDesignTokens extends ThemeExtension<AppDesignTokens> {
-  const AppDesignTokens({
-    required this.paddingSmall,
-    required this.paddingMedium,
-    required this.paddingLarge,
-    required this.borderRadiusSmall,
-    required this.borderRadiusMedium,
-    required this.borderRadiusLarge,
-    required this.cardElevation,
-  });
-
-  final double paddingSmall;
-  final double paddingMedium;
-  final double paddingLarge;
-  final double borderRadiusSmall;
-  final double borderRadiusMedium;
-  final double borderRadiusLarge;
-  final double cardElevation;
-
-  static const fallback = AppDesignTokens(
-    paddingSmall: 8,
-    paddingMedium: 16,
-    paddingLarge: 24,
-    borderRadiusSmall: 4,
-    borderRadiusMedium: 12,
-    borderRadiusLarge: 24,
-    cardElevation: 0,
-  );
-
+  const AppDesignTokens({required this.paddingSmall, required this.paddingMedium, required this.paddingLarge, required this.borderRadiusSmall, required this.borderRadiusMedium, required this.borderRadiusLarge, required this.cardElevation});
+  final double paddingSmall, paddingMedium, paddingLarge, borderRadiusSmall, borderRadiusMedium, borderRadiusLarge, cardElevation;
+  static const fallback = AppDesignTokens(paddingSmall: 8, paddingMedium: 16, paddingLarge: 24, borderRadiusSmall: 12, borderRadiusMedium: 20, borderRadiusLarge: 28, cardElevation: 0);
   @override
-  ThemeExtension<AppDesignTokens> copyWith({
-    double? paddingSmall,
-    double? paddingMedium,
-    double? paddingLarge,
-    double? borderRadiusSmall,
-    double? borderRadiusMedium,
-    double? borderRadiusLarge,
-    double? cardElevation,
-  }) {
-    return AppDesignTokens(
-      paddingSmall: paddingSmall ?? this.paddingSmall,
-      paddingMedium: paddingMedium ?? this.paddingMedium,
-      paddingLarge: paddingLarge ?? this.paddingLarge,
-      borderRadiusSmall: borderRadiusSmall ?? this.borderRadiusSmall,
-      borderRadiusMedium: borderRadiusMedium ?? this.borderRadiusMedium,
-      borderRadiusLarge: borderRadiusLarge ?? this.borderRadiusLarge,
-      cardElevation: cardElevation ?? this.cardElevation,
-    );
-  }
-
+  AppDesignTokens copyWith({double? paddingSmall, double? paddingMedium, double? paddingLarge, double? borderRadiusSmall, double? borderRadiusMedium, double? borderRadiusLarge, double? cardElevation}) => AppDesignTokens(
+    paddingSmall: paddingSmall ?? this.paddingSmall, paddingMedium: paddingMedium ?? this.paddingMedium, paddingLarge: paddingLarge ?? this.paddingLarge,
+    borderRadiusSmall: borderRadiusSmall ?? this.borderRadiusSmall, borderRadiusMedium: borderRadiusMedium ?? this.borderRadiusMedium,
+    borderRadiusLarge: borderRadiusLarge ?? this.borderRadiusLarge, cardElevation: cardElevation ?? this.cardElevation);
   @override
-  ThemeExtension<AppDesignTokens> lerp(
-    covariant ThemeExtension<AppDesignTokens>? other,
-    double t,
-  ) {
-    if (other is! AppDesignTokens) return this;
-    return AppDesignTokens(
-      paddingSmall: lerpDouble(paddingSmall, other.paddingSmall, t)!,
-      paddingMedium: lerpDouble(paddingMedium, other.paddingMedium, t)!,
-      paddingLarge: lerpDouble(paddingLarge, other.paddingLarge, t)!,
-      borderRadiusSmall: lerpDouble(
-        borderRadiusSmall,
-        other.borderRadiusSmall,
-        t,
-      )!,
-      borderRadiusMedium: lerpDouble(
-        borderRadiusMedium,
-        other.borderRadiusMedium,
-        t,
-      )!,
-      borderRadiusLarge: lerpDouble(
-        borderRadiusLarge,
-        other.borderRadiusLarge,
-        t,
-      )!,
-      cardElevation: lerpDouble(cardElevation, other.cardElevation, t)!,
-    );
-  }
-
-  static double? lerpDouble(double? a, double? b, double t) {
-    if (a == null && b == null) return null;
-    a ??= 0.0;
-    b ??= 0.0;
-    return a + (b - a) * t;
+  AppDesignTokens lerp(covariant AppDesignTokens? other, double t) {
+    if (other == null) return this;
+    double mix(double a, double b) => a + (b - a) * t;
+    return AppDesignTokens(paddingSmall: mix(paddingSmall, other.paddingSmall), paddingMedium: mix(paddingMedium, other.paddingMedium), paddingLarge: mix(paddingLarge, other.paddingLarge), borderRadiusSmall: mix(borderRadiusSmall, other.borderRadiusSmall), borderRadiusMedium: mix(borderRadiusMedium, other.borderRadiusMedium), borderRadiusLarge: mix(borderRadiusLarge, other.borderRadiusLarge), cardElevation: mix(cardElevation, other.cardElevation));
   }
 }
 
-ThemeData _buildTheme(
-  ColorScheme colorScheme,
-  AppColorsExtension customColors,
-) {
+ThemeData _buildTheme(Brightness brightness, Color seed, AppColorsExtension colors) {
+  final scheme = ColorScheme.fromSeed(seedColor: seed, brightness: brightness,
+    surface: brightness == Brightness.light ? const Color(0xFFF4F6F1) : const Color(0xFF111915));
   return ThemeData(
-    useMaterial3: true,
-    primaryColor: colorScheme.primary,
-    colorScheme: colorScheme,
-
-    extensions: [customColors, AppDesignTokens.fallback],
-    scaffoldBackgroundColor: colorScheme.surface,
-    appBarTheme: AppBarTheme(
-      backgroundColor: colorScheme.surface,
-      surfaceTintColor: Colors.transparent,
-      foregroundColor: colorScheme.onSurface,
-      elevation: 0,
-      centerTitle: true,
-    ),
+    useMaterial3: true, brightness: brightness, colorScheme: scheme,
+    scaffoldBackgroundColor: scheme.surface, extensions: [colors, AppDesignTokens.fallback],
+    appBarTheme: AppBarTheme(backgroundColor: scheme.surface.withValues(alpha: .72), surfaceTintColor: Colors.transparent, foregroundColor: scheme.onSurface, elevation: 0, centerTitle: false),
+    cardTheme: CardThemeData(color: scheme.surfaceContainerHighest.withValues(alpha: .62), elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24))),
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(backgroundColor: Color(0xFF315C43), foregroundColor: Colors.white),
+    dividerTheme: DividerThemeData(color: scheme.outlineVariant.withValues(alpha: .45)),
   );
 }
-
-ThemeData buildLightTheme() {
-  final colorScheme = ColorScheme.fromSeed(
-    seedColor: Color(0xfff9f6f1),
-    brightness: Brightness.light,
-  );
-  return _buildTheme(colorScheme, AppPalettes.light);
-}
+ThemeData buildLightTheme() => _buildTheme(Brightness.light, const Color(0xFF47785A), AppPalettes.light);
+ThemeData buildDarkTheme() => _buildTheme(Brightness.dark, const Color(0xFF6EAA83), AppPalettes.dark);
 
 CupertinoThemeData buildCupertinoTheme({required String primaryColorHex}) {
-  final seed = _colorFromHex(
-    primaryColorHex.isNotEmpty ? primaryColorHex : '#007AFF',
-  );
-
-  return CupertinoThemeData(
-    applyThemeToAll: true,
-    primaryColor: seed,
-    primaryContrastingColor: CupertinoColors.white,
-    brightness: Brightness.light,
-    scaffoldBackgroundColor: CupertinoColors.systemBackground,
-    barBackgroundColor: CupertinoColors.systemGrey6,
-    textTheme: CupertinoTextThemeData(
-      primaryColor: seed,
-      textStyle: const TextStyle(fontSize: 17, letterSpacing: -0.41),
-      actionTextStyle: TextStyle(
-        color: seed,
-        fontSize: 17,
-        fontWeight: FontWeight.w400,
-      ),
-      navTitleTextStyle: const TextStyle(
-        fontWeight: FontWeight.w600,
-        fontSize: 17,
-        letterSpacing: -0.41,
-      ),
-      navLargeTitleTextStyle: const TextStyle(
-        fontWeight: FontWeight.bold,
-        fontSize: 34,
-        letterSpacing: 0.41,
-      ),
-      tabLabelTextStyle: const TextStyle(
-        fontSize: 10,
-        fontWeight: FontWeight.w500,
-        letterSpacing: -0.24,
-      ),
-      pickerTextStyle: const TextStyle(fontSize: 21, letterSpacing: -0.41),
-      dateTimePickerTextStyle: const TextStyle(
-        fontSize: 21,
-        letterSpacing: -0.41,
-      ),
-    ),
-  );
+  final hex = primaryColorHex.replaceFirst('#', '');
+  final seed = Color(int.parse('ff' + (hex.isEmpty ? '315C43' : hex), radix: 16));
+  return CupertinoThemeData(applyThemeToAll: true, primaryColor: seed, primaryContrastingColor: CupertinoColors.white, brightness: Brightness.light, scaffoldBackgroundColor: CupertinoColors.systemBackground, barBackgroundColor: CupertinoColors.systemGrey6);
 }

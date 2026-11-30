@@ -1,15 +1,11 @@
-// home_screen.dart
-
 import 'dart:io';
-
-import 'package:cal_scanner/core/extensions/context_extension.dart';
-import 'package:cal_scanner/core/extensions/widget_extension.dart';
 import 'package:cal_scanner/features/calories/presentation/cubit/food_log_cubit.dart';
 import 'package:cal_scanner/features/calories/presentation/cubit/food_log_state.dart';
 import 'package:cal_scanner/features/calories/presentation/screens/scan_result_screen.dart';
 import 'package:cal_scanner/features/calories/presentation/widgets/weekly_date_picker.dart';
-import 'package:cal_scanner/theme/app_colors.dart';
 import 'package:cal_scanner/theme/app_typography.dart';
+import 'package:cal_scanner/theme/glass_widgets.dart';
+import 'package:cal_scanner/theme/theme_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,102 +16,92 @@ import '../widgets/meal_list.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
-
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
-
 class _HomeScreenState extends State<HomeScreen> {
+  Future<void> _captureFood() async {
+    final picked = await ImagePicker().pickImage(source: ImageSource.camera, imageQuality: 92);
+    if (picked == null || !mounted) return;
+    Navigator.push(context, MaterialPageRoute(builder: (_) => BlocProvider.value(
+      value: context.read<FoodLogCubit>(), child: ScanResultScreen(imageFile: File(picked.path)))));
+  }
+
+  void _showAppearanceMenu() {
+    showModalBottomSheet<void>(context: context, backgroundColor: Colors.transparent, builder: (sheetContext) => SafeArea(
+      child: Padding(padding: const EdgeInsets.all(16), child: GlassSurface(
+        padding: const EdgeInsets.all(20),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Giao diện', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 10),
+          _AppearanceOption(icon: Icons.brightness_auto_rounded, label: 'Theo hệ thống', selected: ThemeController.mode.value == ThemeMode.system, onTap: () => _setAppearance(sheetContext, ThemeMode.system)),
+          _AppearanceOption(icon: Icons.light_mode_rounded, label: 'Sáng', selected: ThemeController.mode.value == ThemeMode.light, onTap: () => _setAppearance(sheetContext, ThemeMode.light)),
+          _AppearanceOption(icon: Icons.dark_mode_rounded, label: 'Tối', selected: ThemeController.mode.value == ThemeMode.dark, onTap: () => _setAppearance(sheetContext, ThemeMode.dark)),
+        ]),
+      )),
+    ));
+  }
+  Future<void> _setAppearance(BuildContext ctx, ThemeMode mode) async {
+    await ThemeController.setMode(mode);
+    if (ctx.mounted) Navigator.pop(ctx);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: Text(
-          'Theo dõi calo',
-          style: AppTypography.displaySmall.copyWith(fontSize: 19.sp),
-        ),
-        automaticallyImplyLeading: false,
+        titleSpacing: 20,
+        title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('CAL SCANNER', style: theme.textTheme.labelSmall?.copyWith(letterSpacing: 2, color: theme.colorScheme.primary, fontWeight: FontWeight.w800)),
+          Text('Hôm nay ăn gì?', style: AppTypography.headlineMedium.copyWith(color: theme.colorScheme.onSurface, fontSize: 20.sp)),
+        ]),
+        actions: [IconButton(tooltip: 'Đổi giao diện', onPressed: _showAppearanceMenu, icon: Icon(dark ? Icons.dark_mode_rounded : Icons.light_mode_rounded)), const SizedBox(width: 8)],
       ),
-      body: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              BlocBuilder<FoodLogCubit, FoodLogState>(
-                builder: (context, state) {
-                  return WeekDatePicker(
-                    selectedDate: state.selectedDate,
-                    onDateSelected: (date) {
-                      context.read<FoodLogCubit>().selectDate(date);
-                    },
-                  );
-                },
-              ),
-
-              BlocBuilder<FoodLogCubit, FoodLogState>(
-                builder: (context, state) {
-                  if (state.isLoading) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(height: 24),
-                      DailyTracker(
-                        calories: state.totalCalories,
-                        protein: state.totalProtein,
-                        carbs: state.totalCarbs,
-                        fat: state.totalFat,
-                      ),
-                      SizedBox(height: 30.h),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Bữa ăn',
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          Text(
-                            '${state.meals.length} món',
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                        ],
-                      ).paddingSymmetric(horizontal: 20.w),
-                      const SizedBox(height: 16),
-                      MealList(meals: state.meals),
-                    ],
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: AppColors.kOrange,
-        onPressed: () async {
-          final picker = ImagePicker();
-          final picked = await picker.pickImage(source: ImageSource.camera);
-          if (picked == null) return;
-          final file = File(picked.path);
-          if (!context.mounted) return;
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => BlocProvider.value(
-                value: context.read<FoodLogCubit>(),
-                child: ScanResultScreen(imageFile: file),
-              ),
-            ),
-          );
-        },
-        child: Icon(
-          CupertinoIcons.camera_viewfinder,
-          size: 30.sp,
-          color: context.colors.onPrimary,
-        ),
-      ),
+      body: GlassBackdrop(child: SafeArea(bottom: false, child: SingleChildScrollView(
+        padding: EdgeInsets.only(top: 76.h, bottom: 112.h),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          BlocBuilder<FoodLogCubit, FoodLogState>(builder: (context, state) => WeekDatePicker(
+            selectedDate: state.selectedDate, onDateSelected: (date) => context.read<FoodLogCubit>().selectDate(date))),
+          SizedBox(height: 18.h),
+          BlocBuilder<FoodLogCubit, FoodLogState>(builder: (context, state) {
+            if (state.isLoading) return const Padding(padding: EdgeInsets.all(48), child: Center(child: CircularProgressIndicator()));
+            return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              DailyTracker(calories: state.totalCalories, protein: state.totalProtein, carbs: state.totalCarbs, fat: state.totalFat),
+              SizedBox(height: 28.h),
+              Padding(padding: EdgeInsets.symmetric(horizontal: 20.w), child: Row(children: [
+                Expanded(child: Text('Nhật ký bữa ăn', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700))),
+                Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                  decoration: BoxDecoration(color: theme.colorScheme.primary.withValues(alpha: .10), borderRadius: BorderRadius.circular(30)),
+                  child: Text(state.meals.length.toString() + ' món', style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.primary))),
+              ])),
+              SizedBox(height: 14.h),
+              MealList(meals: state.meals),
+            ]);
+          }),
+        ]),
+      ))),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: Padding(padding: const EdgeInsets.symmetric(horizontal: 22), child: SizedBox(
+        width: double.infinity, height: 60,
+        child: FilledButton.icon(onPressed: _captureFood, icon: const Icon(CupertinoIcons.camera_viewfinder, size: 24),
+          label: const Text('Quét món ăn', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+          style: FilledButton.styleFrom(backgroundColor: const Color(0xFF315C43), foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)), elevation: 8)),
+      )),
     );
   }
+}
+
+class _AppearanceOption extends StatelessWidget {
+  const _AppearanceOption({required this.icon, required this.label, required this.selected, required this.onTap});
+  final IconData icon; final String label; final bool selected; final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => ListTile(
+    contentPadding: EdgeInsets.zero, leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
+    title: Text(label), trailing: selected ? Icon(Icons.check_circle_rounded, color: Theme.of(context).colorScheme.primary) : null,
+    onTap: onTap,
+  );
 }
