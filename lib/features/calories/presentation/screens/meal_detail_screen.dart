@@ -20,12 +20,12 @@ class MealDetailScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Delete Meal'),
-        content: Text('Are you sure you want to delete this meal?'),
+        title: Text('Xóa bữa ăn'),
+        content: Text('Bạn có chắc chắn muốn xóa bữa ăn này không?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Cancel', style: TextStyle(color: Colors.black)),
+            child: Text('Hủy', style: TextStyle(color: Colors.black)),
           ),
           TextButton(
             onPressed: () {
@@ -33,7 +33,7 @@ class MealDetailScreen extends StatelessWidget {
               Navigator.pop(context); // Close the dialog
               Navigator.pop(context);
             },
-            child: Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text('Xóa', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -91,7 +91,7 @@ class MealDetailScreen extends StatelessWidget {
             ),
             SizedBox(height: 4),
             Text(
-              'calories',
+              'calo',
               style: TextStyle(
                 fontSize: 16,
                 color: Colors.grey[500],
@@ -121,20 +121,20 @@ class MealDetailScreen extends StatelessWidget {
                 children: [
                   MacroItem(
                     value: '${meal.protein.toStringAsFixed(0)}g',
-                    label: 'Protein',
+                    label: 'Chất đạm',
                     color: Colors.blue,
                   ),
                   VerticalDivider(),
 
                   MacroItem(
                     value: '${meal.carbs.toStringAsFixed(0)}g',
-                    label: 'Carbs',
+                    label: 'Tinh bột',
                     color: Colors.orange,
                   ),
                   VerticalDivider(),
                   MacroItem(
                     value: '${meal.fat.toStringAsFixed(0)}g',
-                    label: 'Fat',
+                    label: 'Chất béo',
                     color: Colors.redAccent,
                   ),
                 ],
@@ -146,8 +146,8 @@ class MealDetailScreen extends StatelessWidget {
             // Additional details
             _DetailRow(
               icon: Icons.access_time,
-              label: 'Logged',
-              value: timeago.format(meal.timestamp),
+              label: 'Đã ghi nhận',
+              value: timeago.format(meal.timestamp, locale: 'vi'),
             ),
           ],
         ),
