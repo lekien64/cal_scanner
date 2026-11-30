@@ -12,7 +12,7 @@ class AppTypography {
     double? letterSpacing,
     double? height,
     Color? color,
-  }) => GoogleFonts.poppins(
+  }) => GoogleFonts.inter(
     fontSize: fontSize,
     fontWeight: fontWeight,
     letterSpacing: letterSpacing,
