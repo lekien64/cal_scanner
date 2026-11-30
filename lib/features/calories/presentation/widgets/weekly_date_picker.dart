@@ -18,7 +18,7 @@ class _WeekDatePickerState extends State<WeekDatePicker> {
     super.initState();
     _cubit = WeekDatePickerCubit(initialSelectedDate: widget.selectedDate);
     final today = DateTime.now(); final index = today.difference(DateTime(today.year, 1, 1)).inDays;
-    _scrollController = ScrollController(initialScrollOffset: (index * _itemWidth - 160).clamp(0, double.infinity));
+    _scrollController = ScrollController(initialScrollOffset: (index * _itemWidth - 160).clamp(0, double.infinity).toDouble());
     _scrollController.addListener(_onScroll);
   }
   void _onScroll() {
