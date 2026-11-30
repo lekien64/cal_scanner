@@ -9,6 +9,7 @@ import 'package:cal_scanner/features/onboarding/presentation/screens/widgets/gen
 import 'package:cal_scanner/features/onboarding/presentation/screens/widgets/health_goal_widget.dart';
 import 'package:cal_scanner/features/onboarding/presentation/screens/widgets/height_widget.dart';
 import 'package:cal_scanner/theme/app_colors.dart';
+import 'package:cal_scanner/theme/glass_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -61,6 +62,8 @@ class OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.surface.withValues(alpha: .35),
+        surfaceTintColor: Colors.transparent,
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(4.0),
           child: Row(
@@ -78,15 +81,15 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                 child: LinearProgressIndicator(
                   borderRadius: BorderRadius.circular(5),
                   value: (_currentPage + 1) / _totalPages,
-                  backgroundColor: AppColors.kLightGrey,
-                  valueColor: AlwaysStoppedAnimation(AppColors.kBlack),
+                  backgroundColor: Theme.of(context).colorScheme.onSurface.withValues(alpha: .12),
+                  valueColor: AlwaysStoppedAnimation(Theme.of(context).colorScheme.primary),
                 ).paddingOnly(right: 40.0),
               ),
             ],
           ),
         ),
       ),
-      body: PageView(
+      body: GlassBackdrop(child: PageView(
         controller: _pageController,
         physics: const NeverScrollableScrollPhysics(),
         onPageChanged: (index) => setState(() => _currentPage = index),
@@ -98,7 +101,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
           HealthGoalWidget(),
           CalorieCalculationWidget(),
         ],
-      ).paddingOnly(left: 20.0, right: 20, top: 20),
+      ).paddingOnly(left: 20.0, right: 20, top: 20)),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
