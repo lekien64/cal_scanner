@@ -12,7 +12,12 @@ class FoodRemoteDataSource {
   final ApiService _api;
   FoodRemoteDataSource(this._api);
 
-  String get _apiKey => dotenv.env['GROK_API_KEY'] ?? '';
+  // Prefer the build-time secret. Keep .env as a local-development fallback.
+  // Pass --dart-define=GROK_API_KEY=... when building the APK.
+  static const String _buildApiKey = String.fromEnvironment('GROK_API_KEY');
+  String get _apiKey => _buildApiKey.isNotEmpty
+      ? _buildApiKey
+      : (dotenv.env['GROK_API_KEY'] ?? '').trim();
 
   Future<Either<Failure, Food>> detectFoodAndCalories(File imageFile) async {
     try {
