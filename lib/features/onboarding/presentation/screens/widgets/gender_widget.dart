@@ -17,12 +17,12 @@ class GenderWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'What is your\nbiological sex',
+          'Giới tính sinh học\ncủa bạn là gì?',
           style: AppTypography.headlineLarge,
         ),
         10.kH,
         Text(
-          'This helps us calculate your metabolism',
+          'Thông tin này giúp tính toán mức trao đổi chất của bạn',
           style: AppTypography.bodyMedium,
         ),
         Expanded(
@@ -33,7 +33,7 @@ class GenderWidget extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     _GenderOption(
-                      label: 'Male',
+                      label: 'Nam',
                       icon: Icons.male,
                       isSelected: state.gender == 'Male',
                       onTap: () =>
@@ -41,7 +41,7 @@ class GenderWidget extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     _GenderOption(
-                      label: 'Female',
+                      label: 'Nữ',
                       icon: Icons.female,
                       isSelected: state.gender == 'Female',
                       onTap: () => context.read<OnboardingCubit>().updateGender(
