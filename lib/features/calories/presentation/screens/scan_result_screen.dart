@@ -68,6 +68,22 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
     }
   }
 
+  String _localizedError(String message) {
+    if (message.contains('Missing GROK_API_KEY')) {
+      return 'Thiếu khóa API. Vui lòng kiểm tra cấu hình ứng dụng.';
+    }
+    if (message.contains('File not found')) {
+      return 'Không tìm thấy ảnh. Vui lòng chụp lại.';
+    }
+    if (message.contains('API error') || message.contains('Invalid API response')) {
+      return 'Dịch vụ phân tích đang gặp sự cố. Vui lòng thử lại sau.';
+    }
+    if (message.contains('No JSON') || message.contains('Invalid JSON')) {
+      return 'Không đọc được kết quả phân tích. Vui lòng chụp ảnh rõ hơn.';
+    }
+    return 'Không thể phân tích món ăn. Vui lòng thử lại.';
+  }
+
   @override
   void initState() {
     super.initState();
@@ -146,7 +162,7 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 32),
                           child: Text(
-                            _error!,
+                            _localizedError(_error!),
                             textAlign: TextAlign.center,
                             style: const TextStyle(color: Colors.red),
                           ),
