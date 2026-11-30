@@ -67,24 +67,24 @@ class _WeekDatePickerState extends State<WeekDatePicker> {
   bool _isToday(DateTime date) => _isSameDay(date, DateTime.now());
 
   String _dayLabel(DateTime date) {
-    const labels = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+    const labels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
     return labels[date.weekday - 1];
   }
 
   String _monthYearLabel(DateTime date) {
     const months = [
-      'JANUARY',
-      'FEBRUARY',
-      'MARCH',
-      'APRIL',
-      'MAY',
-      'JUNE',
-      'JULY',
-      'AUGUST',
-      'SEPTEMBER',
-      'OCTOBER',
-      'NOVEMBER',
-      'DECEMBER',
+      'THÁNG 1',
+      'THÁNG 2',
+      'THÁNG 3',
+      'THÁNG 4',
+      'THÁNG 5',
+      'THÁNG 6',
+      'THÁNG 7',
+      'THÁNG 8',
+      'THÁNG 9',
+      'THÁNG 10',
+      'THÁNG 11',
+      'THÁNG 12',
     ];
     return '${months[date.month - 1]} ${date.year}';
   }
