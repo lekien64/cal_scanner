@@ -1,0 +1,320 @@
+{
+  "version": "vn-food-taxonomy-0.2",
+  "language": "vi",
+  "target_class_count": 50,
+  "policy": {
+    "public_model_allowed_licenses": [
+      "CC-BY-4.0",
+      "CC-BY-SA-4.0",
+      "CC0-1.0",
+      "Public-Domain"
+    ],
+    "require_per_image_provenance": true,
+    "exclude_non_commercial": true,
+    "exclude_unknown_image_license": true,
+    "minimum_images_per_class_before_training": 200,
+    "recommended_images_per_class": 500
+  },
+  "classes": [
+    {
+      "id": "banh_cuon",
+      "name": "Bánh cuốn",
+      "aliases": "Bánh cuốn nhân thịt",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "banh_gio",
+      "name": "Bánh giò",
+      "aliases": "Bánh giò",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "banh_mi",
+      "name": "Bánh mì",
+      "aliases": "Bánh mì thịt",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "bun_bo_hue",
+      "name": "Bún bò Huế",
+      "aliases": "Bún bò",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "bun_cha",
+      "name": "Bún chả",
+      "aliases": "Bún chả Hà Nội",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "bun_dau_mam_tom",
+      "name": "Bún đậu mắm tôm",
+      "aliases": "Bún đậu",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "bun_thit_nuong",
+      "name": "Bún thịt nướng",
+      "aliases": "Bún thịt nướng",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "chao_long",
+      "name": "Cháo lòng",
+      "aliases": "Cháo lòng heo",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "com",
+      "name": "Cơm trắng",
+      "aliases": "Cơm trắng",
+      "status": "to_collect"
+    },
+    {
+      "id": "com_tam",
+      "name": "Cơm tấm",
+      "aliases": "Cơm tấm sườn",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "com_rang",
+      "name": "Cơm rang",
+      "aliases": "Cơm chiên",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "pho_bo",
+      "name": "Phở bò",
+      "aliases": "Phở bò",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "goi_cuon",
+      "name": "Gỏi cuốn",
+      "aliases": "Gỏi cuốn tôm thịt",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "xoi",
+      "name": "Xôi",
+      "aliases": "Xôi mặn/ngọt",
+      "status": "available_cc_by_4"
+    },
+    {
+      "id": "pho_ga",
+      "name": "Phở gà",
+      "aliases": "Phở gà",
+      "status": "to_collect"
+    },
+    {
+      "id": "bun_rieu",
+      "name": "Bún riêu",
+      "aliases": "Bún riêu cua",
+      "status": "to_collect"
+    },
+    {
+      "id": "bun_mam",
+      "name": "Bún mắm",
+      "aliases": "Bún mắm miền Tây",
+      "status": "license_audit_foodlens"
+    },
+    {
+      "id": "hu_tieu",
+      "name": "Hủ tiếu",
+      "aliases": "Hủ tiếu Nam Vang",
+      "status": "license_audit_foodlens"
+    },
+    {
+      "id": "banh_xeo",
+      "name": "Bánh xèo",
+      "aliases": "Bánh xèo miền Tây",
+      "status": "license_audit_foodlens"
+    },
+    {
+      "id": "banh_beo",
+      "name": "Bánh bèo",
+      "aliases": "Bánh bèo Huế",
+      "status": "to_collect"
+    },
+    {
+      "id": "banh_khot",
+      "name": "Bánh khọt",
+      "aliases": "Bánh khọt",
+      "status": "license_audit_foodlens"
+    },
+    {
+      "id": "banh_canh",
+      "name": "Bánh canh",
+      "aliases": "Bánh canh cua",
+      "status": "license_audit_foodlens"
+    },
+    {
+      "id": "mi_quang",
+      "name": "Mì Quảng",
+      "aliases": "Mì Quảng",
+      "status": "license_audit_foodlens"
+    },
+    {
+      "id": "cao_lau",
+      "name": "Cao lầu",
+      "aliases": "Cao lầu Hội An",
+      "status": "license_audit_foodlens"
+    },
+    {
+      "id": "cha_gio",
+      "name": "Chả giò",
+      "aliases": "Nem rán",
+      "status": "license_audit_foodlens"
+    },
+    {
+      "id": "nem_nuong",
+      "name": "Nem nướng",
+      "aliases": "Nem nướng Nha Trang",
+      "status": "to_collect"
+    },
+    {
+      "id": "bot_chien",
+      "name": "Bột chiên",
+      "aliases": "Bột chiên",
+      "status": "license_audit_foodlens"
+    },
+    {
+      "id": "xoi_xeo",
+      "name": "Xôi xéo",
+      "aliases": "Xôi xéo",
+      "status": "license_audit_foodlens"
+    },
+    {
+      "id": "banh_chung",
+      "name": "Bánh chưng",
+      "aliases": "Bánh chưng",
+      "status": "to_collect"
+    },
+    {
+      "id": "banh_tet",
+      "name": "Bánh tét",
+      "aliases": "Bánh tét",
+      "status": "to_collect"
+    },
+    {
+      "id": "thit_kho_tau",
+      "name": "Thịt kho tàu",
+      "aliases": "Thịt kho trứng",
+      "status": "to_collect"
+    },
+    {
+      "id": "ca_kho_to",
+      "name": "Cá kho tộ",
+      "aliases": "Cá kho tộ",
+      "status": "to_collect"
+    },
+    {
+      "id": "canh_chua",
+      "name": "Canh chua",
+      "aliases": "Canh chua cá",
+      "status": "to_collect"
+    },
+    {
+      "id": "canh_kho_qua",
+      "name": "Canh khổ qua",
+      "aliases": "Canh khổ qua nhồi thịt",
+      "status": "to_collect"
+    },
+    {
+      "id": "rau_muong_xao_toi",
+      "name": "Rau muống xào tỏi",
+      "aliases": "Rau muống xào",
+      "status": "to_collect"
+    },
+    {
+      "id": "bo_luc_lac",
+      "name": "Bò lúc lắc",
+      "aliases": "Bò lúc lắc",
+      "status": "to_collect"
+    },
+    {
+      "id": "bo_kho",
+      "name": "Bò kho",
+      "aliases": "Bò kho",
+      "status": "to_collect"
+    },
+    {
+      "id": "ga_ran",
+      "name": "Gà rán",
+      "aliases": "Gà rán",
+      "status": "to_collect"
+    },
+    {
+      "id": "ga_nuong",
+      "name": "Gà nướng",
+      "aliases": "Gà nướng",
+      "status": "to_collect"
+    },
+    {
+      "id": "suon_nuong",
+      "name": "Sườn nướng",
+      "aliases": "Sườn nướng",
+      "status": "to_collect"
+    },
+    {
+      "id": "bun_bo_nam_bo",
+      "name": "Bún bò Nam Bộ",
+      "aliases": "Bún bò trộn",
+      "status": "to_collect"
+    },
+    {
+      "id": "bun_moc",
+      "name": "Bún mọc",
+      "aliases": "Bún mọc",
+      "status": "to_collect"
+    },
+    {
+      "id": "bun_oc",
+      "name": "Bún ốc",
+      "aliases": "Bún ốc",
+      "status": "to_collect"
+    },
+    {
+      "id": "banh_trang_tron",
+      "name": "Bánh tráng trộn",
+      "aliases": "Bánh tráng trộn",
+      "status": "to_collect"
+    },
+    {
+      "id": "banh_trang_nuong",
+      "name": "Bánh tráng nướng",
+      "aliases": "Bánh tráng nướng",
+      "status": "to_collect"
+    },
+    {
+      "id": "goi_du_du",
+      "name": "Gỏi đu đủ",
+      "aliases": "Gỏi đu đủ bò khô",
+      "status": "to_collect"
+    },
+    {
+      "id": "sup_cua",
+      "name": "Súp cua",
+      "aliases": "Súp cua",
+      "status": "to_collect"
+    },
+    {
+      "id": "che_ba_mau",
+      "name": "Chè ba màu",
+      "aliases": "Chè ba màu",
+      "status": "to_collect"
+    },
+    {
+      "id": "che_dau_den",
+      "name": "Chè đậu đen",
+      "aliases": "Chè đậu đen",
+      "status": "to_collect"
+    },
+    {
+      "id": "banh_flan",
+      "name": "Bánh flan",
+      "aliases": "Bánh flan",
+      "status": "to_collect"
+    }
+  ]
+}
