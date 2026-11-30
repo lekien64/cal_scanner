@@ -145,8 +145,15 @@ def main():
     test_metrics = model.evaluate(test, return_dict=True)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    converter = tf.lite.TFLiteConverter.from_keras_model(model)
+    # Export through SavedModel to avoid the Keras 3 -> TFLite MLIR converter crash.
+    saved_model_dir = args.output_dir / "saved_model"
+    model.export(saved_model_dir)
+    converter = tf.lite.TFLiteConverter.from_saved_model(str(saved_model_dir))
     converter.optimizations = [tf.lite.Optimize.DEFAULT]
+    converter.target_spec.supported_ops = [
+        tf.lite.OpsSet.TFLITE_BUILTINS,
+        tf.lite.OpsSet.SELECT_TF_OPS,
+    ]
     tflite = converter.convert()
     model_path = args.output_dir / "model.tflite"
     model_path.write_bytes(tflite)
