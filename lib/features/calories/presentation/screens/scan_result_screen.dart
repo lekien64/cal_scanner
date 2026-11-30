@@ -42,12 +42,12 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
             CupertinoActivityIndicator(radius: 14),
             SizedBox(height: 16),
             Text(
-              'Analyzing your food...',
+              'Đang phân tích món ăn...',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
             SizedBox(height: 6),
             Text(
-              'Identifying dish & estimating nutrition',
+              'Nhận diện món ăn và ước tính dinh dưỡng',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13,
@@ -155,7 +155,7 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                         OutlinedButton.icon(
                           onPressed: () => Navigator.pop(context),
                           icon: const Icon(Icons.camera_alt_outlined),
-                          label: const Text('Retake'),
+                          label: const Text('Chụp lại'),
                         ),
                         Row(),
                       ],
@@ -197,7 +197,7 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                     ),
                   ),
                   const Text(
-                    'calories',
+                    'calo',
                     style: TextStyle(color: Colors.black54),
                   ),
 
@@ -217,20 +217,20 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                             ),
                           ),
                           TextSpan(
-                            text: 'Values are ',
+                            text: 'Các chỉ số là ',
                             style: AppTypography.headlineSmall.copyWith(
                               color: context.colors.onSurface,
                             ),
                           ),
                           TextSpan(
-                            text: 'AI-powered estimates  ',
+                            text: 'ước tính bằng AI  ',
                             style: AppTypography.headlineSmall.copyWith(
                               color: Colors.grey[600],
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           TextSpan(
-                            text: '\n& closely reflect real nutrition data.',
+                            text: '\nvà gần sát với dữ liệu dinh dưỡng thực tế.',
                             style: AppTypography.bodySmall.copyWith(
                               fontSize: 13,
                             ),
@@ -275,19 +275,19 @@ class _FoodMacros extends StatelessWidget {
             children: [
               MacroItem(
                 value: '${meal.protein.toInt()}g',
-                label: 'Protein',
+                label: 'Chất đạm',
                 color: const Color(0xFF4A90D9),
               ),
               VerticalDivider(),
               MacroItem(
                 value: '${meal.carbs.toInt()}g',
-                label: 'Carbs',
+                label: 'Tinh bột',
                 color: const Color(0xFFF5A623),
               ),
               VerticalDivider(),
               MacroItem(
                 value: '${meal.fat.toInt()}g',
-                label: 'Fat',
+                label: 'Chất béo',
                 color: const Color(0xFFE05C5C),
               ),
             ],
