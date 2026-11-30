@@ -70,7 +70,7 @@ class _DailyTrackerState extends State<DailyTracker> {
               SizedBox(height: 5.h),
 
               Text(
-                'of ${targetCalories.toInt()} kcal',
+                'trên ${targetCalories.toInt()} kcal',
                 style: AppTypography.titleMedium.copyWith(
                   color: AppColors.kgrey,
                 ),
@@ -84,19 +84,19 @@ class _DailyTrackerState extends State<DailyTracker> {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             MacroIndicator(
-              label: 'Protein',
+              label: 'Đạm',
               value: widget.protein,
               goal: (userData?.proteinGoal ?? 0).toDouble(),
               color: Colors.green,
             ),
             MacroIndicator(
-              label: 'Fats',
+              label: 'Béo',
               value: widget.fat,
               goal: (userData?.fatGoal ?? 0).toDouble(),
               color: Colors.orange,
             ),
             MacroIndicator(
-              label: 'Carbs',
+              label: 'Tinh bột',
               value: widget.carbs,
               goal: (userData?.carbsGoal ?? 0).toDouble(),
               color: Colors.amber,
