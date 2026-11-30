@@ -42,10 +42,10 @@ class _HeightWeightWidgetState extends State<HeightWeightWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Height & weight', style: AppTypography.headlineLarge),
+        Text('Chiều cao và cân nặng', style: AppTypography.headlineLarge),
         const SizedBox(height: 6),
         Text(
-          "We'll use this for calorie calculations.",
+          'Thông tin này được dùng để tính lượng calo cần thiết.',
           style: AppTypography.bodyMedium,
         ),
         const SizedBox(height: 60),
