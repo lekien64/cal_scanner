@@ -29,14 +29,14 @@ class GlassSurface extends StatelessWidget {
           child: Container(
             padding: padding,
             decoration: BoxDecoration(
-              color: surface.withValues(alpha: dark ? .72 : .78),
+              color: surface.withValues(alpha: dark ? .72 : .54),
               borderRadius: BorderRadius.circular(borderRadius),
-              border: Border.all(color: (dark ? Colors.white : const Color(0xFF789584)).withValues(alpha: dark ? .16 : .24)),
+              border: Border.all(color: (dark ? Colors.white : const Color(0xFF789584)).withValues(alpha: dark ? .16 : .34)),
               gradient: LinearGradient(
                 begin: Alignment.topLeft, end: Alignment.bottomRight,
                 colors: dark
                   ? [Colors.white.withValues(alpha: .075), Colors.white.withValues(alpha: .018)]
-                  : [Colors.white.withValues(alpha: .72), Colors.white.withValues(alpha: .22)],
+                  : [Colors.white.withValues(alpha: .52), Colors.white.withValues(alpha: .10)],
               ),
             ),
             child: child,
