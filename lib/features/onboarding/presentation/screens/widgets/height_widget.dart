@@ -52,8 +52,8 @@ class _HeightWeightWidgetState extends State<HeightWeightWidget> {
 
         Row(
           children: const [
-            Expanded(child: _ColumnLabel('FEET')),
-            Expanded(child: _ColumnLabel('INCHES')),
+            Expanded(child: _ColumnLabel('CHIỀU CAO (FT)')),
+            Expanded(child: _ColumnLabel('INCH')),
             Expanded(child: _ColumnLabel('WEIGHT')),
           ],
         ),
