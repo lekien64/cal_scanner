@@ -17,10 +17,10 @@ class CalorieCalculationWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Your plan is ready!', style: AppTypography.headlineLarge),
+            Text('Kế hoạch của bạn đã sẵn sàng!', style: AppTypography.headlineLarge),
             8.kH,
             Text(
-              "Here's your personalized nutrition plan.",
+              'Đây là kế hoạch dinh dưỡng được cá nhân hóa dành cho bạn.',
               style: AppTypography.bodyLarge,
             ),
             44.kH,
@@ -42,7 +42,7 @@ class CalorieCalculationWidget extends StatelessWidget {
             Align(
               alignment: Alignment.center,
               child: Text(
-                'Your Daily calories',
+                'Lượng calo hằng ngày',
                 style: AppTypography.bodyLarge.copyWith(
                   color: AppColors.kBlack.withValues(alpha: .6),
                 ),
@@ -71,19 +71,19 @@ class CalorieCalculationWidget extends StatelessWidget {
                 children: [
                   _MacroItem(
                     value: '${state.proteinGoal.toInt()}g',
-                    label: 'Protein',
+                    label: 'Chất đạm',
                     color: const Color(0xFF5B8DEF),
                   ),
                   _VerticalDivider(),
                   _MacroItem(
                     value: '${state.carbsGoal.toInt()}g',
-                    label: 'Carbs',
+                    label: 'Tinh bột',
                     color: const Color(0xFFF5A623),
                   ),
                   _VerticalDivider(),
                   _MacroItem(
                     value: '${state.fatGoal.toInt()}g',
-                    label: 'Fat',
+                    label: 'Chất béo',
                     color: const Color(0xFFF5654A),
                   ),
                 ],
@@ -95,7 +95,7 @@ class CalorieCalculationWidget extends StatelessWidget {
             Align(
               alignment: Alignment.center,
               child: Text(
-                "You're all set! Start scanning your meals\nand we'll help you stay on track.",
+                'Mọi thứ đã sẵn sàng! Hãy chụp ảnh các bữa ăn\nđể theo dõi dinh dưỡng mỗi ngày.',
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyLarge.copyWith(
                   color: AppColors.kBlack.withValues(alpha: .6),
