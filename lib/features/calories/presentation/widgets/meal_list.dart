@@ -38,7 +38,7 @@ class MealList extends StatelessWidget {
                 Padding(
                   padding: pagePadding,
                   child: Text(
-                    'Your plate is empty for now\nScan any meal to instantly track calories',
+                    'Bạn chưa ghi nhận bữa ăn nào\nChụp ảnh món ăn để theo dõi lượng calo ngay lập tức',
                     textAlign: TextAlign.center,
                     style: AppTypography.bodyMedium.copyWith(
                       color: context.colors.onSurfaceVariant,
@@ -83,19 +83,19 @@ class MealList extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Delete Meal'),
-        content: Text('Are you sure you want to delete this meal?'),
+        title: Text('Xóa bữa ăn'),
+        content: Text('Bạn có chắc chắn muốn xóa bữa ăn này không?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Cancel'),
+            child: Text('Hủy'),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
               context.read<FoodLogCubit>().deleteMeal(meal);
             },
-            child: Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text('Xóa', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
