@@ -38,7 +38,7 @@ class FoodService {
                 {
                   'type': 'text',
                   'text':
-                      'Analyze this image and identify the food. '
+                      'Analyze this image and identify the food. The food name in the JSON must be written in Vietnamese. '
                       'Estimate its calories, protein, carbs, and fat. '
                       'Return JSON only, no markdown, no explanation, in this exact format: '
                       '{"name": "food name", "calories": 100, "protein": 10, "carbs": 20, "fat": 5}',
