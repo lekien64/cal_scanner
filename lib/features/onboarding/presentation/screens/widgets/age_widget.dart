@@ -15,18 +15,18 @@ class AgeWidget extends StatefulWidget {
 
 class _AgeWidgetState extends State<AgeWidget> {
   static const _months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
+    'Thg 1',
+    'Thg 2',
+    'Thg 3',
+    'Thg 4',
+    'Thg 5',
+    'Thg 6',
+    'Thg 7',
+    'Thg 8',
+    'Thg 9',
+    'Thg 10',
+    'Thg 11',
+    'Thg 12',
   ];
   static const _startYear = 1924;
   static const _endYear = 2024;
@@ -100,10 +100,10 @@ class _AgeWidgetState extends State<AgeWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('When were you\nborn?', style: AppTypography.headlineLarge),
+        Text('Bạn sinh ngày\ntháng năm nào?', style: AppTypography.headlineLarge),
         10.kH,
         Text(
-          'This will be used to calibrate your custom plan.',
+          'Thông tin này giúp cá nhân hóa kế hoạch dinh dưỡng của bạn.',
           style: AppTypography.bodyMedium,
         ),
         32.kH,
