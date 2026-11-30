@@ -49,12 +49,16 @@ class _WeekDatePickerState extends State<WeekDatePicker> {
             itemBuilder: (context, index) {
               final date = state.dates[index]; final selected = _same(date, state.selectedDate);
               final isToday = _same(date, today); final future = date.isAfter(today);
-              return Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: Material(
-                color: selected ? theme.colorScheme.primary : Colors.transparent,
-                borderRadius: BorderRadius.circular(16),
-                child: InkWell(borderRadius: BorderRadius.circular(16), onTap: future ? null : () {
-                  _cubit.selectDate(date); widget.onDateSelected(date);
-                }, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              return Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: GlassTap(
+                onTap: () { if (!future) { _cubit.selectDate(date); widget.onDateSelected(date); } },
+                child: AnimatedContainer(duration: const Duration(milliseconds: 220), curve: Curves.easeOutBack,
+                  decoration: BoxDecoration(
+                    color: selected ? theme.colorScheme.primary.withValues(alpha: .88) : Colors.transparent,
+                    borderRadius: BorderRadius.circular(16),
+                    border: selected ? Border.all(color: Colors.white.withValues(alpha: .48), width: 1.2) : null,
+                    boxShadow: selected ? [BoxShadow(color: theme.colorScheme.primary.withValues(alpha: .24), blurRadius: 14, offset: const Offset(0, 4))] : null,
+                  ),
+                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Text(['T2','T3','T4','T5','T6','T7','CN'][date.weekday - 1],
                     style: theme.textTheme.labelSmall?.copyWith(color: selected ? Colors.white : theme.colorScheme.onSurfaceVariant)),
                   const SizedBox(height: 4),
@@ -63,7 +67,7 @@ class _WeekDatePickerState extends State<WeekDatePicker> {
                   if (isToday && !selected) Container(width: 4, height: 4, margin: const EdgeInsets.only(top: 2),
                     decoration: BoxDecoration(color: theme.colorScheme.primary, shape: BoxShape.circle)),
                 ])),
-              ));
+              )));
             },
           )),
         ]),
