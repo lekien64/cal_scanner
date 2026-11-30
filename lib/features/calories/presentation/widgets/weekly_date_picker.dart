@@ -66,8 +66,9 @@ class _WeekDatePickerState extends State<WeekDatePicker> {
                     color: selected ? Colors.white : future ? theme.disabledColor : theme.colorScheme.onSurface)),
                   if (isToday && !selected) Container(width: 4, height: 4, margin: const EdgeInsets.only(top: 2),
                     decoration: BoxDecoration(color: theme.colorScheme.primary, shape: BoxShape.circle)),
-                ])),
-              )));
+                ]),
+              ),
+            ));
             },
           )),
         ]),
