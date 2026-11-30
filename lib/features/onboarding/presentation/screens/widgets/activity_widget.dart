@@ -40,12 +40,14 @@ class ActivityWidget extends StatelessWidget {
                   final label = activity['label']!;
                   final description = activity['description']!;
                   final isSelected = state.activityLevel == label;
+                  const labels = {'Sedentary': 'Ít vận động', 'Light': 'Vận động nhẹ', 'Moderate': 'Vận động vừa phải', 'Active': 'Năng động', 'Very Active': 'Rất năng động'};
+                  const descriptions = {'Little or no exercise': 'Ít hoặc không tập thể dục', 'Exercise 1-3 days/week': 'Tập thể dục 1–3 ngày/tuần', 'Exercise 3-5 days/week': 'Tập thể dục 3–5 ngày/tuần', 'Exercise 6-7 days/week': 'Tập thể dục 6–7 ngày/tuần', 'Hard exercise daily': 'Vận động cường độ cao mỗi ngày'};
 
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: _ActivityCard(
-                      label: label,
-                      description: description,
+                      label: labels[label] ?? label,
+                      description: descriptions[description] ?? description,
                       isSelected: isSelected,
                       onTap: () {
                         context.read<OnboardingCubit>().updateActivityLevel(
