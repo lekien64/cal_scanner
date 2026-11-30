@@ -14,17 +14,17 @@ class HealthGoalWidget extends StatelessWidget {
   static const _goals = [
     _GoalOption(
       value: 'Weight Loss',
-      label: 'Lose Weight',
+      label: 'Giảm cân',
       icon: Icons.trending_down_rounded,
     ),
     _GoalOption(
       value: 'Maintenance',
-      label: 'Maintain',
+      label: 'Duy trì cân nặng',
       icon: CupertinoIcons.arrow_2_squarepath,
     ),
     _GoalOption(
       value: 'Muscle Gain',
-      label: 'Gain Weight',
+      label: 'Tăng cân',
       icon: Icons.trending_up_rounded,
     ),
   ];
@@ -34,10 +34,10 @@ class HealthGoalWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('What is your\ngoal?', style: AppTypography.headlineLarge),
+        Text('Mục tiêu của bạn\nlà gì?', style: AppTypography.headlineLarge),
         10.kH,
         Text(
-          "We'll adjust your daily calories accordingly.",
+          'Chúng tôi sẽ điều chỉnh lượng calo hằng ngày phù hợp với mục tiêu của bạn.',
           style: AppTypography.bodyMedium,
         ),
         Expanded(
