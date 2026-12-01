@@ -6,7 +6,17 @@ This folder contains the reproducible first-stage training pipeline for Cal Scan
 The initial training source is HoagMin/Vietnamese_StreetFood_Dataset on Hugging Face.
 It contains about 3,500 images across 14 Vietnamese street-food classes and is marked
 CC BY 4.0 by its publisher. Keep the dataset attribution and license with every model
-release. Do not silently merge datasets with NonCommercial or ShareAlike restrictions.
+release.
+
+## Product and distribution policy
+Cal Scanner VN is intended to remain free of charge and non-commercial. The project does
+not plan to charge for downloads, features or AI access, and does not plan to show ads or
+include in-app purchases. This product decision does not override third-party licenses.
+Non-commercial datasets may be evaluated for research and model training only after
+checking the exact terms for training, adaptation and distribution of the resulting model.
+CC BY-NC-SA and other ShareAlike licenses require a separate compatibility review before
+any weights or derived artifacts are published. Keep source-level provenance and required
+attribution. If rights are unclear, do not include the material in a public release.
 
 The source archive uses YOLO detection labels. The training script crops each annotated
 food bounding box and preserves the publisher's train/valid/test split.
@@ -39,7 +49,9 @@ license gate. The first CC BY 4.0 corpus currently covers 14 of these classes.
 
 - Only admit images with a verifiable license compatible with the intended public model.
 - Keep per-image source URL, creator, license identifier, attribution and source image ID.
-- Exclude CC BY-NC, research-only, private/all-rights-reserved and unknown-license images.
+- Do not automatically exclude a dataset solely because it has a NonCommercial condition: this project is non-commercial, but each CC BY-NC source still needs a documented review covering training, adaptation and distribution of model weights. Keep unapproved sources out of release training.
+- Treat CC BY-NC-SA / other ShareAlike sources as a separate license-compatibility review; do not publish derived weights until obligations are understood.
+- Exclude research-only sources whose terms do not permit the intended use, private/all-rights-reserved material and unknown-license images.
 - Split by original image/source group before augmentation to prevent leakage.
 - Aim for at least 500 independent images per class; do not train a release model with
   fewer than 200 verified training images per class plus independent validation/test sets.
