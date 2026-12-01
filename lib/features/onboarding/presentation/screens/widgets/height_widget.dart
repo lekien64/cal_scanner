@@ -47,14 +47,14 @@ class _HeightWeightWidgetState extends State<HeightWeightWidget> {
         SizedBox(height: 10.h),
         Text('Nhập thông tin cơ thể để tính nhu cầu năng lượng hằng ngày.',
           style: AppTypography.bodyMedium.copyWith(color: scheme.onSurfaceVariant, fontSize: 16.sp, height: 1.5)),
-        SizedBox(height: 38.h),
+        SizedBox(height: 24.h),
         Row(children: const [
           Expanded(child: _PickerLabel('CHIỀU CAO', 'cm')),
           Expanded(child: _PickerLabel('CÂN NẶNG', 'kg')),
         ]),
         SizedBox(height: 12.h),
         SizedBox(
-          height: 250.h,
+          height: 220.h,
           child: Stack(
             alignment: Alignment.center,
             children: [
@@ -71,7 +71,7 @@ class _HeightWeightWidgetState extends State<HeightWeightWidget> {
             ],
           ),
         ),
-        SizedBox(height: 20.h),
+        SizedBox(height: 12.h),
         Center(child: Container(
           padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
           decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(30.r)),
