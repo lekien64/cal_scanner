@@ -27,6 +27,12 @@ Cal Scanner VN is intended to be free of charge and non-commercial. The project 
 4. Expand using original photos collected with consent and a signed data release. Record source, creator, license, region, capture date, split and image hash for every image.
 5. Prevent data leakage by splitting by original image / photographer / source, not by augmented copy.
 
+
+| [UIT-TASTET21](https://doi.org/10.37569/DalatUniversity.14.3.989) | >77,000 images, 18 traditional Vietnamese Lunar New Year dishes | The research paper is CC BY-NC 4.0, but that does not independently establish the dataset image license or public access terms | High-priority lead for Tet dishes; obtain official dataset and verify image-level rights before use |
+| [VinaFood21](https://github.com/mucithane-uyz/uit-together-dataset/blob/main/VinaFood21.md) | 21 dishes; repository describes >30,000 collected images | Registration required; images collected from social networks and search engines, and reuse terms need confirmation | Request access and written clarification from maintainers |
+| [TuyenTrungLe Vietnamese Food Images](https://huggingface.co/datasets/TuyenTrungLe/vietnamese_food_images) | 25,136 rows, 30 classes, 4.5 GB | Dataset card README is empty and no license is declared | Do not use until the author clarifies image and model rights |
+| [30VNFoods cleaned split](https://huggingface.co/datasets/jeandeanny/30vn-food-clean) | 24,673 images, 30 dishes, deduplicated split | Derivative card claims inherited MIT, but the upstream repository's code license does not by itself prove rights to every web-sourced photograph | Potentially valuable; verify upstream image rights and dataset terms before training or publishing weights |
+
 ## 2. Calorie and nutrient data
 
 ### Preferred sources
