@@ -1,0 +1,82 @@
+{
+  "version": "dataset-registry-1.0",
+  "project_policy": {
+    "app_price": "free",
+    "commercial_purpose": false,
+    "ads": false,
+    "in_app_purchases": false,
+    "note": "The project's non-commercial intent does not itself grant rights to use images or distribute trained weights. Each dataset and its underlying image rights must be reviewed."
+  },
+  "release_rule": "Only sources with review_status=approved_for_public_noncommercial_release may enter a public model build. A dataset-level license is not enough when individual images have separate rights.",
+  "sources": [
+    {
+      "id": "hoagmin_vietnamese_street_food",
+      "name": "Vietnamese Street Food Dataset",
+      "url": "https://huggingface.co/datasets/HoagMin/Vietnamese_StreetFood_Dataset",
+      "declared_license": "CC-BY-4.0",
+      "review_status": "approved_with_attribution",
+      "training_allowed": true,
+      "public_model_release_allowed": true,
+      "conditions": [
+        "Preserve attribution and license notice",
+        "Keep dataset version and source provenance with each model release"
+      ],
+      "coverage": "Approximately 3,500 images and 14 classes; re-audit class counts before each training run"
+    },
+    {
+      "id": "foodlensvn",
+      "name": "FoodLensVN",
+      "url": "https://huggingface.co/datasets/Tamir39/foodlensvn",
+      "declared_license": "CC-BY-SA-4.0",
+      "review_status": "pending_image_level_rights_audit",
+      "training_allowed": false,
+      "public_model_release_allowed": false,
+      "conditions": [
+        "Dataset card describes image-source licensing as best-effort and row-level",
+        "Verify original image rights and ShareAlike obligations before training or publishing derived weights"
+      ],
+      "coverage": "5,572 image-question-answer rows; 299 source images plus augmentations; 20 dishes"
+    },
+    {
+      "id": "vietnamese_food_images_thanthoai9x",
+      "name": "Vietnamese Food Images",
+      "url": "https://huggingface.co/datasets/ThanThoai9x/vietnamese-food-images",
+      "declared_license": "CC-BY-NC-4.0",
+      "review_status": "pending_underlying_image_rights_audit",
+      "training_allowed": false,
+      "public_model_release_allowed": false,
+      "conditions": [
+        "Non-commercial terms may align with project intent but do not resolve underlying Google Maps image rights or platform terms",
+        "Obtain and document rights for the original images before use"
+      ],
+      "coverage": "Reported 34,104 images, 33 labels"
+    },
+    {
+      "id": "vn_food_combined_2026",
+      "name": "VN Food Combined 2026",
+      "url": "https://huggingface.co/datasets/jeandeanny/vn-food-combined-2026",
+      "declared_license": "CC-BY-NC-SA-4.0",
+      "review_status": "pending_sharealike_and_provenance_review",
+      "training_allowed": false,
+      "public_model_release_allowed": false,
+      "conditions": [
+        "Review ShareAlike obligations for model weights and other derivatives",
+        "Verify provenance and rights of every constituent source"
+      ],
+      "coverage": "Reported 40,432 images, 103 classes"
+    },
+    {
+      "id": "vietfood67_fooddetector",
+      "name": "VietFood67 / FoodDetector",
+      "url": "https://github.com/nvhnam/FoodDetector",
+      "declared_license": "Research/education restriction stated in project README",
+      "review_status": "excluded_pending_written_permission",
+      "training_allowed": false,
+      "public_model_release_allowed": false,
+      "conditions": [
+        "Do not use dataset or model in public app release without written permission covering the intended use"
+      ],
+      "coverage": "Project reports about 33k images and 68 labels"
+    }
+  ]
+}
