@@ -5,6 +5,10 @@ Target branch: `viet-hoa`
 
 This is a research and implementation decision record. It is not a claim that the datasets have already been imported or that a production model has been trained.
 
+## Project policy: free and non-commercial
+
+Cal Scanner VN is intended to be free of charge and non-commercial. The project does not plan to monetize downloads, features or AI access, show ads, or offer in-app purchases. This does not waive dataset, image, model or software licenses. Non-commercial datasets may be considered only after reviewing whether their terms permit the intended training, adaptation and distribution of derived model artifacts. CC BY-NC-SA and other ShareAlike terms need a separate compatibility review. Keep per-image provenance and attribution; exclude material with unclear or incompatible rights from public releases.
+
 ## 1. Vietnamese food image datasets
 
 | Source | Reported size / coverage | License / caveat | Recommended use |
@@ -18,7 +22,7 @@ This is a research and implementation decision record. It is not a claim that th
 ### Data strategy
 
 1. Train the first public model only on datasets whose licenses permit the intended distribution, starting with HoagMin CC BY 4.0 and preserving attribution.
-2. Keep non-commercial datasets in a separate experiment folder and never silently mix them into the public training set.
+2. Because this project is non-commercial, evaluate CC BY-NC datasets individually for permitted research/training and model distribution. Keep them isolated until legal review confirms the exact intended use. CC BY-NC-SA datasets need an additional ShareAlike compatibility review; never assume a free app alone satisfies the license.
 3. Build a class taxonomy with Vietnamese canonical names, regional aliases, dish variants and confidence thresholds. Keep an explicit `unknown/other` class so the app can abstain.
 4. Expand using original photos collected with consent and a signed data release. Record source, creator, license, region, capture date, split and image hash for every image.
 5. Prevent data leakage by splitting by original image / photographer / source, not by augmented copy.
@@ -110,7 +114,7 @@ Create an original design system, not a clone of a single app:
 ## 5. Decisions before importing external material
 
 - Do not import GPL-3.0 OpenNutriTracker code into Cal Scanner unless the project intentionally adopts compatible GPL distribution obligations.
-- Do not use CC BY-NC or research-only images/models in the public app model.
+- Do not use any dataset or model in a public release until its license permits the intended non-commercial training and distribution. Review CC BY-NC and especially CC BY-NC-SA terms individually; free distribution alone is not sufficient.
 - Keep attribution and per-record source metadata in the app's food database.
 - Verify the 2017 Vietnamese Food Composition Table's actual contents and reuse permissions before digitization.
 - Never present third-party dish calorie values as official NIN values unless the exact record can be traced to the original publication.
