@@ -1,0 +1,64 @@
+name: Import Vietnamese Food AI model
+
+on:
+  push:
+    branches:
+      - viet-hoa
+    paths:
+      - .github/workflows/import-vietnamese-food-model.yml
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful GitHub Actions training run ID
+        required: true
+        default: "46455129544"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  import-model:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Vietnamese branch
+        uses: actions/checkout@v4
+        with:
+          ref: viet-hoa
+
+      - name: Download trained model artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.event.inputs.run_id || '46455129544' }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/vn-food-model
+          gh run download "$RUN_ID" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name cal-scanner-vietnamese-food-model \
+            --dir /tmp/vn-food-model
+          test -s /tmp/vn-food-model/model.tflite
+          test -s /tmp/vn-food-model/manifest.json
+
+      - name: Verify model integrity and import into app assets
+        run: |
+          set -euo pipefail
+          EXPECTED="$(python -c "import json; print(json.load(open('/tmp/vn-food-model/manifest.json'))['sha256'])")"
+          ACTUAL="$(sha256sum /tmp/vn-food-model/model.tflite | cut -d' ' -f1)"
+          test "$EXPECTED" = "$ACTUAL"
+          mkdir -p assets/models
+          cp /tmp/vn-food-model/model.tflite assets/models/model.tflite
+          cp /tmp/vn-food-model/manifest.json assets/models/manifest.json
+
+      - name: Commit model assets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/models/model.tflite assets/models/manifest.json
+          if git diff --cached --quiet; then
+            echo "Model assets are already up to date."
+            exit 0
+          fi
+          git commit -m "ai: add verified Vietnamese food model 0.1"
+          git push origin HEAD:viet-hoa
