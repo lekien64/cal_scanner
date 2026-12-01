@@ -10,7 +10,8 @@ from pathlib import Path
 
 import yaml
 
-# Exact class names from HoagMin's published data.yaml, mapped to canonical IDs.
+# Exact class names from the HoagMin dataset card, mapped only when the dish identity is unambiguous.
+# 'Flattened green rice' is Cốm, not Cơm trắng, so it is intentionally not mapped.
 SOURCE_CLASS_MAP = {
     "Steamed Rice Rolls": "banh_cuon",
     "Vietnamese pyramid rice dumpling": "banh_gio",
@@ -20,7 +21,6 @@ SOURCE_CLASS_MAP = {
     "Vermicelli with Tofu": "bun_dau_mam_tom",
     "Grilled Pork Vermicelli": "bun_thit_nuong",
     "Pork Offal Porridge": "chao_long",
-    "Flattened green rice": "com",
     "Broken Rice": "com_tam",
     "Fried Rice": "com_rang",
     "Beef Pho": "pho_bo",
@@ -110,7 +110,7 @@ def main() -> None:
         "ready": available,
         "missing_or_not_cleared": missing,
         "release_gate": "BLOCKED" if missing else "READY",
-        "note": "Do not train or publish a 50-class model until every class has enough licensed, provenance-tracked images and independent validation/test samples.",
+        "note": "Do not train or publish a 50-class model until every class has enough licensed, provenance-tracked images and independent validation/test samples. Coverage counts are only a class-label inventory, not a legal rights audit.",
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
