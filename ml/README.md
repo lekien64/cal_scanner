@@ -41,7 +41,7 @@ be a separate, explicitly approximate nutrition lookup step.
 
 ## Model 0.2: 50-dish Vietnamese taxonomy
 
-The canonical 50-class taxonomy is maintained in `vietnamese_food_taxonomy.json`.
+The canonical 50-class taxonomy is maintained in `vietnamese_food_taxonomy.json`. Candidate dataset sources and their current rights-review status are tracked in `dataset_sources.json`.
 It includes Vietnamese display names, aliases, source readiness and a public-release
 license gate. The first CC BY 4.0 corpus currently covers 14 of these classes.
 
@@ -59,6 +59,16 @@ license gate. The first CC BY 4.0 corpus currently covers 14 of these classes.
   sources are tracked per row and licensing is best-effort. It remains in license-audit
   status until row-level source rights can be verified. Do not silently import it into
   the public model.
+
+Run the dataset source-policy audit first:
+
+```bash
+python ml/audit_dataset_sources.py \\
+  --registry ml/dataset_sources.json \\
+  --output ml/output/dataset_sources_audit.json
+```
+
+This report checks that registry flags are internally consistent. It is not a legal opinion or independent certification of rights. Only sources explicitly approved in the registry may be included in a public model build.
 
 Run the dataset coverage and licensing gate:
 
