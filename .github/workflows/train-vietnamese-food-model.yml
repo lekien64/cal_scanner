@@ -36,8 +36,8 @@ jobs:
           PY
       - name: Audit dataset source licenses and non-commercial policy
         run: |
-          python ml/audit_dataset_sources.py \\
-            --registry ml/dataset_sources.json \\
+          python ml/audit_dataset_sources.py \
+            --registry ml/dataset_sources.json \
             --output ml/output/dataset_sources_audit.json
       - name: Audit 50-class coverage and release gate
         run: |
@@ -45,10 +45,12 @@ jobs:
             --dataset-zip Vietnamese_StreetFood_14Class.zip \
             --taxonomy ml/vietnamese_food_taxonomy.json \
             --output ml/output/data_audit.json
-      - name: Upload dataset audit report
+      - name: Upload dataset audit reports
         uses: actions/upload-artifact@v4
         with:
           name: cal-scanner-model-0.2-data-audit
-          path: |\n            ml/output/data_audit.json\n            ml/output/dataset_sources_audit.json
+          path: |
+            ml/output/data_audit.json
+            ml/output/dataset_sources_audit.json
           if-no-files-found: error
           retention-days: 30
