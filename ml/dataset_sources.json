@@ -77,6 +77,64 @@
         "Do not use dataset or model in public app release without written permission covering the intended use"
       ],
       "coverage": "Project reports about 33k images and 68 labels"
+    },
+    {
+      "id": "uit_tastet21",
+      "name": "UIT-TASTET21 / Vietnamese New Year Food Classification",
+      "url": "https://doi.org/10.37569/DalatUniversity.14.3.989",
+      "declared_license": "CC-BY-NC-4.0 (paper license; dataset license/access not independently confirmed)",
+      "review_status": "pending_dataset_access_and_image_rights_review",
+      "training_allowed": false,
+      "public_model_release_allowed": false,
+      "conditions": [
+        "Research paper reports over 77,000 images across 18 traditional Vietnamese Lunar New Year dishes",
+        "Paper publication license does not automatically establish the dataset image license",
+        "Find official dataset access and verify image-level rights, attribution and model-distribution terms before use"
+      ],
+      "coverage": "18 Tet dishes; reported >77,000 images"
+    },
+    {
+      "id": "vinafood21_uit_together",
+      "name": "VinaFood21",
+      "url": "https://github.com/mucithane-uyz/uit-together-dataset/blob/main/VinaFood21.md",
+      "declared_license": "Registration required; license not confirmed",
+      "review_status": "pending_registration_and_license_review",
+      "training_allowed": false,
+      "public_model_release_allowed": false,
+      "conditions": [
+        "Repository says registration is required to use the dataset",
+        "Images collected from social networks and search engines; verify rights and permitted redistribution with dataset maintainers"
+      ],
+      "coverage": "21 dishes; repository describes more than 30,000 collected images"
+    },
+    {
+      "id": "tuyentrungle_vietnamese_food_images",
+      "name": "TuyenTrungLe Vietnamese Food Images",
+      "url": "https://huggingface.co/datasets/TuyenTrungLe/vietnamese_food_images",
+      "declared_license": "Not declared in dataset card",
+      "review_status": "blocked_license_missing",
+      "training_allowed": false,
+      "public_model_release_allowed": false,
+      "conditions": [
+        "Dataset card README is empty and no license is declared",
+        "Do not download into training corpus or publish derived weights until rights are clarified"
+      ],
+      "coverage": "25,136 rows, 30 classes, 4.5 GB reported"
+    },
+    {
+      "id": "30vn_food_clean",
+      "name": "30VNFoods cleaned split",
+      "url": "https://huggingface.co/datasets/jeandeanny/30vn-food-clean",
+      "declared_license": "MIT claimed by derivative dataset; upstream image rights require verification",
+      "review_status": "pending_upstream_image_rights_review",
+      "training_allowed": false,
+      "public_model_release_allowed": false,
+      "conditions": [
+        "Derivative dataset states MIT inherited from original repository",
+        "Original project describes images collected from URLs/web sources; repository code license does not by itself prove rights to all photographs",
+        "Obtain upstream dataset terms and verify image rights before training or model release"
+      ],
+      "coverage": "24,673 images across 30 dishes; deduplicated split"
     }
   ]
 }
