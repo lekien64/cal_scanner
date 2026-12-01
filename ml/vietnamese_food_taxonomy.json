@@ -10,10 +10,17 @@
       "Public-Domain"
     ],
     "require_per_image_provenance": true,
-    "exclude_non_commercial": true,
+    "exclude_non_commercial": false,
     "exclude_unknown_image_license": true,
     "minimum_images_per_class_before_training": 200,
-    "recommended_images_per_class": 500
+    "recommended_images_per_class": 500,
+    "project_usage": "non-commercial",
+    "app_is_free": true,
+    "ads_enabled": false,
+    "in_app_purchases": false,
+    "non_commercial_licenses_may_be_evaluated": true,
+    "non_commercial_license_review_required": true,
+    "non_commercial_license_review_note": "CC BY-NC datasets may be considered only after verifying that model training, adaptation, distribution and the intended public release comply with the exact license. CC BY-NC-SA requires a separate ShareAlike compatibility review. Do not treat a free app as automatic permission."
   },
   "classes": [
     {
