@@ -1,0 +1,54 @@
+{
+  "version": "vn-food-0.1.0",
+  "input": {
+    "width": 224,
+    "height": 224,
+    "channels": 3,
+    "dtype": "float32",
+    "scale": "0_to_255"
+  },
+  "output": {
+    "type": "softmax",
+    "labels": [
+      "Steamed Rice Rolls",
+      "Vietnamese pyramid rice dumpling",
+      "Grilled Pork Banh Mi",
+      "Hue-style Spicy Beef Noodle Soup",
+      "Grilled Pork with Vermicelli",
+      "Vermicelli with Tofu",
+      "Grilled Pork Vermicelli",
+      "Pork Offal Porridge",
+      "Flattened green rice",
+      "Broken Rice",
+      "Fried Rice",
+      "Beef Pho",
+      "Spring Rolls",
+      "Sticky Rice"
+    ]
+  },
+  "labels": [
+    "Steamed Rice Rolls",
+    "Vietnamese pyramid rice dumpling",
+    "Grilled Pork Banh Mi",
+    "Hue-style Spicy Beef Noodle Soup",
+    "Grilled Pork with Vermicelli",
+    "Vermicelli with Tofu",
+    "Grilled Pork Vermicelli",
+    "Pork Offal Porridge",
+    "Flattened green rice",
+    "Broken Rice",
+    "Fried Rice",
+    "Beef Pho",
+    "Spring Rolls",
+    "Sticky Rice"
+  ],
+  "model_file": "model.tflite",
+  "sha256": "aefea8ea275a8dbd799358e9a56a3203984d8987671e8b35bb1161ccadd300d6",
+  "attribution": "Vietnamese Street Food Dataset by HoagMin, https://huggingface.co/datasets/HoagMin/Vietnamese_StreetFood_Dataset, CC BY 4.0",
+  "license": "CC-BY-4.0",
+  "test_metrics": {
+    "accuracy": 0.8824503421783447,
+    "loss": 0.37420204281806946
+  },
+  "warning": "Food class probabilities are not portion-size or calorie measurements."
+}
