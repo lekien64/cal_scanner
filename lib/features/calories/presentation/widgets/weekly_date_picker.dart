@@ -1,5 +1,4 @@
 import 'package:cal_scanner/features/calories/presentation/cubit/weeklydatepicker_cubit.dart';
-import 'package:cal_scanner/theme/glass_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -49,15 +48,13 @@ class _WeekDatePickerState extends State<WeekDatePicker> {
             itemBuilder: (context, index) {
               final date = state.dates[index]; final selected = _same(date, state.selectedDate);
               final isToday = _same(date, today); final future = date.isAfter(today);
-              return Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: GlassTap(
-                onTap: () { if (!future) { _cubit.selectDate(date); widget.onDateSelected(date); } },
-                child: AnimatedContainer(duration: const Duration(milliseconds: 220), curve: Curves.easeOutBack,
+              return Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: future ? null : () { _cubit.selectDate(date); widget.onDateSelected(date); },
+                child: Container(
                   decoration: BoxDecoration(
                     color: selected ? theme.colorScheme.primary.withValues(alpha: .88) : Colors.transparent,
                     borderRadius: BorderRadius.circular(16),
-                    // Keep decoration structure stable during selection transitions.
-                    // Only animate colors and shadow intensity to avoid transient
-                    // painting errors when the previously selected day is deselected.
                     border: Border.all(
                       color: Colors.white.withValues(alpha: selected ? .48 : 0),
                       width: 1.2,
