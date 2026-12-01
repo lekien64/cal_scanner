@@ -55,8 +55,20 @@ class _WeekDatePickerState extends State<WeekDatePicker> {
                   decoration: BoxDecoration(
                     color: selected ? theme.colorScheme.primary.withValues(alpha: .88) : Colors.transparent,
                     borderRadius: BorderRadius.circular(16),
-                    border: selected ? Border.all(color: Colors.white.withValues(alpha: .48), width: 1.2) : null,
-                    boxShadow: selected ? [BoxShadow(color: theme.colorScheme.primary.withValues(alpha: .24), blurRadius: 14, offset: const Offset(0, 4))] : null,
+                    // Keep decoration structure stable during selection transitions.
+                    // Only animate colors and shadow intensity to avoid transient
+                    // painting errors when the previously selected day is deselected.
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: selected ? .48 : 0),
+                      width: 1.2,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: theme.colorScheme.primary.withValues(alpha: selected ? .24 : 0),
+                        blurRadius: selected ? 14 : 0,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
                   ),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Text(['T2','T3','T4','T5','T6','T7','CN'][date.weekday - 1],
