@@ -4,19 +4,27 @@ import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../domain/entities/food.dart';
+import '../services/vietnamese_food_ai_service.dart';
 
-/// Temporary offline-first adapter.
-/// The inference engine is enabled only after the Vietnamese TFLite model
-/// has been trained, evaluated and published to the Cloudflare model bucket.
+/// Offline on-device Vietnamese food recognition adapter.
 class FoodRemoteDataSource {
+  final VietnameseFoodAiService _ai;
+
+  FoodRemoteDataSource({VietnameseFoodAiService? ai})
+      : _ai = ai ?? VietnameseFoodAiService();
+
   Future<Either<Failure, Food>> detectFoodAndCalories(File imageFile) async {
     if (!await imageFile.exists()) {
-      return left(CacheFailure('File not found', cause: imageFile.path));
+      return left(CacheFailure('Không tìm thấy ảnh', cause: imageFile.path));
     }
-    return left(
-      const NetworkFailure(
-        'Mô hình AI món Việt chưa được phát hành. Vui lòng chờ bản cập nhật mô hình.',
-      ),
-    );
+
+    try {
+      final food = await _ai.recognize(imageFile);
+      return right(food);
+    } on FormatException catch (error) {
+      return left(const NetworkFailure('AI chưa nhận diện được món ăn rõ ràng. Vui lòng thử ảnh khác.'));
+    } catch (error) {
+      return left(NetworkFailure('Không thể khởi tạo mô hình AI ngoại tuyến: $error'));
+    }
   }
 }
